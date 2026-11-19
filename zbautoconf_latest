@@ -1,3 +1,4 @@
+{
 #!/bin/sh
 # /zbautoconf.sh
 
@@ -699,3 +700,4 @@ echo -e  "===${RED_BRIGHT} РОУТЕР БУДЕТ ПЕРЕЗАГРУЖЕН ЧЕ
 sleep 10
 reboot
 exit 0
+}
