@@ -11,6 +11,18 @@ fi
 
 clear
 
+echo "--> Скачиваем установочные пакеты"
+if [ "$PKG_MGR" = "apk" ]; then
+    wget -q -O /tmp/opera-proxy.apk "https://github.com/kkkkCampbell/master/raw/refs/heads/opera-proxy/apk/opera-proxy-1.32.0-r1_aarch64_cortex-a53.apk"
+    wget -q -O /tmp/luci-app-opera-proxy.apk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/apk/luci-app-opera-proxy-1.32.0-r1_all.apk"
+    wget -q -O /tmp/luci-i18n-opera-proxy-ru.apk "https://github.com/kkkkCampbell/master/raw/refs/heads/opera-proxy/apk/luci-i18n-opera-proxy-ru-1.32.0-r1_all.apk"
+else
+    wget -q -O /tmp/luci-app-opera-proxy.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/luci-app-opera-proxy_1.32.0-r1_all.ipk"
+    wget -q -O /tmp/opera-proxy.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/opera-proxy_1.32.0-r1_aarch64_cortex-a53.ipk"
+    wget -q -O /tmp/luci-i18n-opera-proxy-ru.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/luci-i18n-opera-proxy-ru_1.32.0-r1_all.ipk"
+fi
+
+
 echo "--> Удаляем opera-proxy"
 echo
 
@@ -30,14 +42,8 @@ echo
 
 # Установка пакетов
 if [ "$PKG_MGR" = "apk" ]; then
-    wget -q -O /tmp/opera-proxy.apk "https://github.com/kkkkCampbell/master/raw/refs/heads/opera-proxy/apk/opera-proxy-1.32.0-r1_aarch64_cortex-a53.apk"
-    wget -q -O /tmp/luci-app-opera-proxy.apk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/apk/luci-app-opera-proxy-1.32.0-r1_all.apk"
-    wget -q -O /tmp/luci-i18n-opera-proxy-ru.apk "https://github.com/kkkkCampbell/master/raw/refs/heads/opera-proxy/apk/luci-i18n-opera-proxy-ru-1.32.0-r1_all.apk"
     apk add --allow-untrusted /tmp/opera-proxy.apk /tmp/luci-app-opera-proxy.apk /tmp/luci-i18n-opera-proxy-ru.apk
 else
-    wget -q -O /tmp/luci-app-opera-proxy.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/luci-app-opera-proxy_1.32.0-r1_all.ipk"
-    wget -q -O /tmp/opera-proxy.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/opera-proxy_1.32.0-r1_aarch64_cortex-a53.ipk"
-    wget -q -O /tmp/luci-i18n-opera-proxy-ru.ipk "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/ipk/luci-i18n-opera-proxy-ru_1.32.0-r1_all.ipk"
     opkg install /tmp/luci-app-opera-proxy.ipk /tmp/opera-proxy.ipk /tmp/luci-i18n-opera-proxy-ru.ipk
 fi
 
@@ -58,6 +64,9 @@ sleep 1
 echo "--> Запускаем службы"
 # Перезапуск службы
 /etc/init.d/opera-proxy restart
+sleep 1
+/etc/init.d/opera-proxy restart
+
 service zeroblock start
 
 echo
