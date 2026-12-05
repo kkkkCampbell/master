@@ -1,5 +1,5 @@
 #!/bin/sh
-
+# sh <(wget -qO- https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/opera-proxy-installer.sh)
 service zeroblock stop
 
 # Определение пакетного менеджера
@@ -62,5 +62,6 @@ service zeroblock start
 
 echo
 echo "Работы на объекте завершены.
-В течение одной-двух минут opera-proxy должна заработать. При условии, что WARP (awg10) у вас рабочий."
+В течение одной-двух минут opera-proxy должна заработать. 
+При условии, что WARP (awg10) у вас рабочий."
 echo
