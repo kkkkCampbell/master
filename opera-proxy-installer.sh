@@ -62,16 +62,10 @@ uci set zeroblock.awg10.enable_mixed_proxy='1'
 uci set zeroblock.awg10.mixed_port='6789'
 uci commit zeroblock
 sync
-sleep 1
 
 echo "--> Запускаем службы"
 # Перезапуск службы
-/etc/init.d/opera-proxy stop
-sleep 5
-/etc/init.d/opera-proxy start
-sleep 45 && /etc/init.d/opera-proxy reload &
-
-service zeroblock start
+sleep 5 && service zeroblock start && sleep 50 && /etc/init.d/opera-proxy reload &
 
 echo
 echo "Работы на объекте завершены.
