@@ -52,6 +52,9 @@ echo "--> Меняем конфигурацию opera-proxy"
 
 # Замена конфигурации
 wget -q -O /etc/config/opera-proxy "https://raw.githubusercontent.com/kkkkCampbell/master/refs/heads/opera-proxy/opera-proxy"
+sleep 1
+LANIP=$(ip -4 -o addr show br-lan | awk '{print $4}' | cut -d/ -f1)
+sed -i "s|127\.0\.0\.1:6789|$LANIP:6789|" /tmp/1
 
 echo "--> Включаем смешанный прокси в секции awg10"
 # Включение прокси на awg10
