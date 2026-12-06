@@ -69,7 +69,7 @@ echo "--> Запускаем службы"
 /etc/init.d/opera-proxy stop
 sleep 5
 /etc/init.d/opera-proxy start
-sleep 25 && /etc/init.d/opera-proxy reload &
+sleep 45 && /etc/init.d/opera-proxy reload &
 
 service zeroblock start
 
